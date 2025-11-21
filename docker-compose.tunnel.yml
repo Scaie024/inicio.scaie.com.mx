@@ -1,0 +1,46 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PORT: ${PORT:-3003}
+    image: scaie-chat:latest
+    container_name: scaie-chat
+    ports:
+      - "${PORT:-3003}:${PORT:-3003}"
+    environment:
+      - NODE_ENV=${NODE_ENV:-production}
+      - PORT=${PORT:-3003}
+    env_file:
+      - .env
+    restart: unless-stopped
+    networks:
+      - app-network
+    healthcheck:
+      test: [ "CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:${PORT:-3003}/api/health" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    volumes:
+      # Persist SQLite database
+      - ./backend/session.db:/app/session.db
+    labels:
+      - "com.scaie.app=chat"
+      - "com.scaie.version=1.0.0"
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    container_name: scaie-tunnel
+    command: tunnel run --token ${CLOUDFLARE_TUNNEL_TOKEN}
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge

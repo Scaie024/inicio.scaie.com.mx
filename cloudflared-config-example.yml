@@ -1,0 +1,11 @@
+---
+# Copia este archivo a ~/.cloudflared/config.yml y reemplaza <TUNNEL-UUID>
+# El servicio debe apuntar a app:3003 para alcanzar el contenedor
+
+tunnel: <TUNNEL-UUID>
+credentials-file: /home/nonroot/.cloudflared/<TUNNEL-UUID>.json
+
+ingress:
+  - hostname: inicio.scaie.com.mx
+    service: http://app:3003
+  - service: http_status:404

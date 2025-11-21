@@ -1,0 +1,44 @@
+
+> scaie@0.0.0 test:e2e
+> npx playwright test
+
+
+Running 1 test using 1 worker
+
+Debug info: {
+  "localStorageSourceId": null,
+  "textareaDisabled": false,
+  "textareaHasDisabledAttr": false
+}
+  ✘  1 tests/chat-gating.spec.ts:12:1 › chat gating and fallback conversation proxy (5.3s)
+
+
+  1) tests/chat-gating.spec.ts:12:1 › chat gating and fallback conversation proxy ──────────────────
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeDisabled[2m([22m[2m)[22m failed
+
+    Locator:  locator('textarea')
+    Expected: disabled
+    Received: enabled
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toBeDisabled" with timeout 5000ms[22m
+    [2m  - waiting for locator('textarea')[22m
+    [2m    9 × locator resolved to <textarea rows="1" placeholder="Escribe aquí para hablar con scAI..." class="w-full py-5 pl-8 pr-20 bg-transparent resize-none focus:outline-none no-scrollbar placeholder:text-black/50 text-lg text-black font-light min-h-[72px]"></textarea>[22m
+    [2m      - unexpected value "enabled"[22m
+
+
+      30 |   console.log('Debug info:', JSON.stringify(debugInfo, null, 2));
+      31 |
+    > 32 |   await expect(textarea).toBeDisabled();
+         |                          ^
+      33 |
+      34 |   await page.route('**/api/identify', async (route) => {
+      35 |     const body = await route.request().postDataJSON();
+        at /Users/arturopinzon/Desktop/trump/tests/chat-gating.spec.ts:32:26
+
+    Error Context: test-results/chat-gating-chat-gating-and-fallback-conversation-proxy/error-context.md
+
+  1 failed
+    tests/chat-gating.spec.ts:12:1 › chat gating and fallback conversation proxy ───────────────────

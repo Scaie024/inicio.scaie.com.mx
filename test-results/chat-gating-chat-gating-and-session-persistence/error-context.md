@@ -1,0 +1,72 @@
+# Page snapshot
+
+```yaml
+- main [ref=e5]:
+  - generic [ref=e6]:
+    - button "scAIe Logo" [ref=e8] [cursor=pointer]:
+      - img "scAIe Logo" [ref=e9]:
+        - generic [ref=e10]: scAIe
+    - generic [ref=e12]:
+      - generic [ref=e13]:
+        - generic [ref=e14]: Explorar
+        - button "Inicio" [ref=e15] [cursor=pointer]:
+          - img [ref=e16]
+          - generic [ref=e18]: Inicio
+        - button "Metodología OPT" [ref=e20] [cursor=pointer]:
+          - img [ref=e21]
+          - generic [ref=e25]: Metodología OPT
+        - button "Personas scAIe" [ref=e26] [cursor=pointer]:
+          - img [ref=e27]
+          - generic [ref=e32]: Personas scAIe
+      - generic [ref=e33]:
+        - generic [ref=e34]: Soluciones
+        - button "Escala²" [ref=e35] [cursor=pointer]:
+          - img [ref=e36]
+          - generic [ref=e38]: Escala²
+        - button "Agente+ Suite" [ref=e39] [cursor=pointer]:
+          - img [ref=e40]
+          - generic [ref=e43]: Agente+ Suite
+        - button "Workshop IA" [ref=e44] [cursor=pointer]:
+          - img [ref=e45]
+          - generic [ref=e47]: Workshop IA
+        - button "Casos de Uso" [ref=e48] [cursor=pointer]:
+          - img [ref=e49]
+          - generic [ref=e52]: Casos de Uso
+    - generic [ref=e53]:
+      - button "Legal & Privacidad" [ref=e55] [cursor=pointer]:
+        - img [ref=e56]
+        - generic [ref=e58]: Legal & Privacidad
+      - generic [ref=e60]:
+        - button "Modo Noche" [ref=e61] [cursor=pointer]:
+          - img [ref=e62]
+        - button "Contactar Respuesta rápida" [ref=e64] [cursor=pointer]:
+          - generic [ref=e65]:
+            - img [ref=e66]
+            - generic [ref=e68]: Contactar
+          - generic [ref=e69]: Respuesta rápida
+  - generic [ref=e71]:
+    - generic [ref=e73]:
+      - generic [ref=e74]:
+        - img [ref=e76]
+        - generic [ref=e83]: En Línea
+      - heading "Hola, soy scAI." [level=1] [ref=e84]
+      - paragraph [ref=e86]: Soy el agente oficial de scAIe. Estoy aquí para explicarte cómo nuestra consultoría y productos Open Source pueden automatizar tu empresa.
+      - generic [ref=e87]:
+        - button "Calcula mi Retorno de Inversión" [ref=e88] [cursor=pointer]:
+          - img [ref=e90]
+          - generic [ref=e97]: Calcula mi Retorno de Inversión
+        - button "Ver Arquitectura del Agente" [ref=e98] [cursor=pointer]:
+          - img [ref=e100]
+          - generic [ref=e103]: Ver Arquitectura del Agente
+        - button "¿Qué incluye el Workshop?" [ref=e104] [cursor=pointer]:
+          - img [ref=e106]
+          - generic [ref=e108]: ¿Qué incluye el Workshop?
+        - button "Ejemplos de casos reales" [ref=e109] [cursor=pointer]:
+          - img [ref=e111]
+          - generic [ref=e113]: Ejemplos de casos reales
+    - generic [ref=e115]:
+      - textbox "Escribe aquí para hablar con scAI..." [ref=e116]
+      - button "Enviar" [disabled] [ref=e117]:
+        - generic [ref=e118]: Enviar
+        - img [ref=e119]
+```

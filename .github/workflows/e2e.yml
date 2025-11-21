@@ -1,0 +1,91 @@
+name: E2E Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          cd backend && npm ci
+
+      - name: Create env for build
+        env:
+          CHATWOOT_BASE_URL: ${{ secrets.CHATWOOT_BASE_URL }}
+          CHATWOOT_API_KEY: ${{ secrets.CHATWOOT_API_KEY }}
+          CHATWOOT_ACCOUNT_ID: ${{ secrets.CHATWOOT_ACCOUNT_ID }}
+          CHATWOOT_INBOX_ID: ${{ secrets.CHATWOOT_INBOX_ID }}
+          CHATWOOT_IDENTITY_VALIDATION_KEY: ${{ secrets.CHATWOOT_IDENTITY_VALIDATION_KEY }}
+          CLOUDFLARE_TUNNEL_TOKEN: ${{ secrets.CLOUDFLARE_TUNNEL_TOKEN }}
+        run: |
+          # Provide env for Vite build and for docker-compose
+          cat > .env <<EOF
+          NODE_ENV=production
+          CHATWOOT_BASE_URL=${CHATWOOT_BASE_URL}
+          CHATWOOT_API_KEY=${CHATWOOT_API_KEY}
+          CHATWOOT_ACCOUNT_ID=${CHATWOOT_ACCOUNT_ID}
+          CHATWOOT_INBOX_ID=${CHATWOOT_INBOX_ID}
+          CHATWOOT_IDENTITY_VALIDATION_KEY=${CHATWOOT_IDENTITY_VALIDATION_KEY}
+          VITE_CHATWOOT_BASE_URL=${CHATWOOT_BASE_URL}
+          VITE_CHATWOOT_WEBSITE_TOKEN=${CHATWOOT_API_KEY}
+          VITE_CHATWOOT_INBOX_ID=${CHATWOOT_INBOX_ID}
+          CLOUDFLARE_TUNNEL_TOKEN=${CLOUDFLARE_TUNNEL_TOKEN}
+          ALLOWED_ORIGINS=http://localhost:3000,https://inicio.scaie.com.mx
+          EOF
+
+      - name: Build frontend
+        run: npm run build
+
+      - name: Build and start Docker services
+        env:
+          CHATWOOT_BASE_URL: ${{ secrets.CHATWOOT_BASE_URL }}
+          CHATWOOT_API_KEY: ${{ secrets.CHATWOOT_API_KEY }}
+          CHATWOOT_ACCOUNT_ID: ${{ secrets.CHATWOOT_ACCOUNT_ID }}
+          CHATWOOT_INBOX_ID: ${{ secrets.CHATWOOT_INBOX_ID }}
+          CHATWOOT_IDENTITY_VALIDATION_KEY: ${{ secrets.CHATWOOT_IDENTITY_VALIDATION_KEY }}
+          CLOUDFLARE_TUNNEL_TOKEN: ${{ secrets.CLOUDFLARE_TUNNEL_TOKEN }}
+        run: |
+          # Provide env for docker-compose by creating .env
+          cat > .env <<EOF
+          NODE_ENV=production
+          CHATWOOT_BASE_URL=${CHATWOOT_BASE_URL}
+          CHATWOOT_API_KEY=${CHATWOOT_API_KEY}
+          CHATWOOT_ACCOUNT_ID=${CHATWOOT_ACCOUNT_ID}
+          CHATWOOT_INBOX_ID=${CHATWOOT_INBOX_ID}
+          CHATWOOT_IDENTITY_VALIDATION_KEY=${CHATWOOT_IDENTITY_VALIDATION_KEY}
+          CLOUDFLARE_TUNNEL_TOKEN=${CLOUDFLARE_TUNNEL_TOKEN}
+          ALLOWED_ORIGINS=http://localhost:3000,https://inicio.scaie.com.mx
+          EOF
+
+          npm run docker:build
+          npm run docker:start
+
+      - name: Wait for service
+        run: |
+          n=0
+          until curl --silent --fail http://localhost:3003/api/health || [ $n -ge 30 ]; do
+            echo "Waiting for server... ($n)"
+            n=$((n + 1)); sleep 2
+          done
+
+      - name: Run Playwright tests
+        env:
+          BASE_URL: https://inicio.scaie.com.mx
+        run: npx playwright test --reporter=github
+
+      - name: Stop Docker
+        run: npm run docker:stop
